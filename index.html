@@ -33,77 +33,233 @@
     };
   </script>
   <style>
+    :root {
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     body {
       background-color: #f4efe6;
+      overflow-x: hidden;
+    }
+
+    /* Soft Ambient Backdrop Layer using your uploaded photo + fallback */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
       background-image:
         linear-gradient(
           to bottom,
-          rgba(251, 248, 243, 0.72),
-          rgba(244, 239, 230, 0.80)
+          rgba(251, 248, 243, 0.80),
+          rgba(244, 239, 230, 0.88)
         ),
-        url('https://ibb.co/MkS3mmq9');
+        url('./DSC02427.JPG.jpg.jpg'),
+        url('https://kommodo.ai/i/kVbskSIJeARGHqUiB6Yw');
       background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
+      background-position: center 25%;
       background-repeat: no-repeat;
+      transform: scale(1.04);
+      filter: blur(6px);
+      animation: ambientBreath 22s ease-in-out infinite alternate;
     }
 
-    @media (max-width: 768px) {
-      body {
-        background-attachment: scroll;
+    @keyframes ambientBreath {
+      0% {
+        transform: scale(1.04) translateY(0px);
+      }
+      100% {
+        transform: scale(1.09) translateY(-10px);
       }
     }
 
+    /* Frosted Parchment Card */
     .invitation-card {
       background: rgba(251, 248, 243, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       box-shadow:
-        0 25px 60px -15px rgba(28, 25, 23, 0.22),
+        0 28px 65px -16px rgba(28, 25, 23, 0.20),
         0 0 0 1px rgba(166, 124, 82, 0.28);
+      transition: transform 0.6s var(--ease-editorial), box-shadow 0.6s var(--ease-editorial);
     }
 
+    .venue-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 32px 70px -15px rgba(28, 25, 23, 0.24),
+        0 0 0 1px rgba(166, 124, 82, 0.45);
+    }
+
+    /* Couple Portrait Frame & Gentle Ken Burns Motion */
+    .portrait-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      box-shadow:
+        0 20px 45px -12px rgba(28, 25, 23, 0.28),
+        0 0 0 1px rgba(166, 124, 82, 0.35);
+    }
+
+    .portrait-frame::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(251, 248, 243, 0.55);
+      border-radius: 0.65rem;
+      pointer-events: none;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      100% {
+        transform: scale(1.06) translate3d(0, -6px, 0);
+      }
+    }
+
+    /* Animated Gold Divider */
     .divider-line {
       height: 1px;
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(166, 124, 82, 0.55),
+        rgba(166, 124, 82, 0.7),
         transparent
       );
+      transform-origin: center;
+      transition: transform 1.1s var(--ease-editorial), opacity 1.1s var(--ease-editorial);
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
+    /* Subtle Botanical Sway */
+    @keyframes swayTopRight {
+      0%, 100% {
+        transform: rotate(0deg) translateY(0px);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      50% {
+        transform: rotate(-2.2deg) translateY(3px);
       }
     }
 
-    .animate-fade-up {
-      animation: fadeUp 0.85s ease-out forwards;
+    @keyframes swayBottomLeft {
+      0%, 100% {
+        transform: rotate(0deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(2.2deg) translateY(-3px);
+      }
+    }
+
+    .floral-tr {
+      transform-origin: top right;
+      animation: swayTopRight 9s ease-in-out infinite;
+    }
+
+    .floral-bl {
+      transform-origin: bottom left;
+      animation: swayBottomLeft 10s ease-in-out infinite;
+    }
+
+    /* Gold Shimmer Accent on Names */
+    .gold-shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #1C1917 35%,
+        #7C5A38 48%,
+        #A67C52 52%,
+        #1C1917 65%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 8s ease-in-out infinite;
+    }
+
+    @keyframes textShimmer {
+      0%, 100% {
+        background-position: 100% center;
+      }
+      50% {
+        background-position: 0% center;
+      }
+    }
+
+    /* Scroll & Entrance Reveal States */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.95s var(--ease-editorial),
+        transform 0.95s var(--ease-editorial);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.96) translateY(16px);
+      transition:
+        opacity 1.1s var(--ease-editorial),
+        transform 1.1s var(--ease-editorial);
+      will-change: opacity, transform;
+    }
+
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-backdrop,
+      .portrait-img,
+      .floral-tr,
+      .floral-bl,
+      .gold-shimmer-text {
+        animation: none !important;
+      }
+      .reveal,
+      .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body class="text-ink antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
+  <!-- Ambient Soft-Focus Background -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-ivory/85 backdrop-blur-md border-b border-gold/20">
+  <header class="sticky top-0 z-40 bg-ivory/85 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#invitation" class="font-script text-2xl sm:text-3xl text-ink tracking-wide">
+      <a href="#invitation" class="font-script text-2xl sm:text-3xl text-ink tracking-wide hover:text-goldDark transition-colors">
         Anju &amp; Nittin
       </a>
       <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-sans uppercase tracking-widest text-muted">
         <a href="#invitation" class="hover:text-goldDark transition-colors">Invitation</a>
-        <a href="#events" class="hover:text-goldDark transition-colors">Venues</a>
         <a href="#countdown" class="hover:text-goldDark transition-colors">Countdown</a>
+        <a href="#events" class="hover:text-goldDark transition-colors">Venues</a>
         <button
           onclick="shareInvitation()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-ink hover:bg-gold hover:text-white transition-all text-xs font-medium"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/40 text-ink hover:bg-gold hover:text-white transition-all duration-300 text-xs font-medium active:scale-95"
           title="Share Invitation"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -120,14 +276,14 @@
     <div class="max-w-2xl mx-auto">
 
       <!-- Formal Wedding Card -->
-      <article class="invitation-card relative overflow-hidden rounded-2xl px-6 py-10 sm:px-14 sm:py-16 text-center animate-fade-up">
+      <article class="invitation-card relative overflow-hidden rounded-2xl px-6 py-10 sm:px-14 sm:py-14 text-center">
 
         <!-- Inner Decorative Double Border -->
         <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-gold/30 rounded-xl"></div>
 
         <!-- Top-Right Botanical Lily Illustration -->
         <svg
-          class="pointer-events-none absolute -top-2 -right-4 w-36 sm:w-48 h-auto text-ink/20"
+          class="floral-tr pointer-events-none absolute -top-2 -right-4 w-36 sm:w-48 h-auto text-ink/20"
           viewBox="0 0 220 260"
           fill="none"
           stroke="currentColor"
@@ -154,7 +310,7 @@
 
         <!-- Bottom-Left Botanical Lily Illustration -->
         <svg
-          class="pointer-events-none absolute bottom-10 -left-4 w-36 sm:w-48 h-auto text-ink/20"
+          class="floral-bl pointer-events-none absolute bottom-10 -left-4 w-36 sm:w-48 h-auto text-ink/20"
           viewBox="0 0 220 260"
           fill="none"
           stroke="currentColor"
@@ -180,8 +336,20 @@
         <!-- Card Content -->
         <div class="relative z-10 space-y-6">
 
+          <!-- Featured Couple Portrait -->
+          <div class="reveal-scale max-w-sm sm:max-w-md mx-auto pt-1 pb-2">
+            <div class="portrait-frame aspect-[3/4] sm:aspect-[4/4.6] bg-parchment">
+              <img
+                src="./DSC02427.JPG.jpg.jpg"
+                alt="Anju Binoj and Nittin Antony"
+                class="portrait-img"
+                loading="eager"
+              />
+            </div>
+          </div>
+
           <!-- Bride's Parents -->
-          <div class="space-y-1">
+          <div class="reveal space-y-1" style="--delay: 80ms;">
             <p class="font-serif text-lg sm:text-xl font-semibold text-ink tracking-wide">
               Mr. Binoj Kuriakose &amp; Mrs. Sobha Binoj
             </p>
@@ -191,25 +359,25 @@
           </div>
 
           <!-- Cordial Invitation Line -->
-          <p class="font-serif text-base sm:text-lg text-ink/90 pt-1">
+          <p class="reveal font-serif text-base sm:text-lg text-ink/90 pt-1" style="--delay: 140ms;">
             Cordially invite you to grace the Wedding Ceremony of our daughter
           </p>
 
           <!-- Couple Names -->
-          <div class="py-2 sm:py-4 space-y-1">
-            <h1 class="font-script text-5xl sm:text-7xl text-ink leading-tight">
+          <div class="reveal py-2 sm:py-3 space-y-1" style="--delay: 200ms;">
+            <h1 class="gold-shimmer-text font-script text-5xl sm:text-7xl leading-tight pb-1">
               Anju Binoj
             </h1>
-            <p class="font-serif italic text-xl sm:text-2xl text-goldDark py-1">
+            <p class="font-serif italic text-xl sm:text-2xl text-goldDark py-0.5">
               With
             </p>
-            <h2 class="font-script text-5xl sm:text-7xl text-ink leading-tight">
+            <h2 class="gold-shimmer-text font-script text-5xl sm:text-7xl leading-tight pb-1">
               Nittin Antony
             </h2>
           </div>
 
           <!-- Groom's Parents -->
-          <div class="space-y-1">
+          <div class="reveal space-y-1" style="--delay: 260ms;">
             <p class="font-serif text-base sm:text-lg font-medium text-ink">
               S/o Mr. V.T Antony &amp; Mrs. Biji Antony
             </p>
@@ -221,10 +389,10 @@
             </p>
           </div>
 
-          <div class="divider-line w-3/4 mx-auto my-4"></div>
+          <div class="reveal divider-line w-3/4 mx-auto my-4" style="--delay: 300ms;"></div>
 
           <!-- Date Highlight -->
-          <div class="space-y-2 py-1">
+          <div class="reveal space-y-2 py-1" style="--delay: 340ms;">
             <p class="font-serif text-xs sm:text-sm uppercase tracking-[0.22em] text-muted font-semibold">
               Wedding Ceremony on Sunday
             </p>
@@ -238,7 +406,7 @@
           </div>
 
           <!-- Time & Church Venue -->
-          <div class="space-y-2 pt-2">
+          <div class="reveal space-y-2 pt-2" style="--delay: 380ms;">
             <p class="font-serif text-base sm:text-lg font-semibold tracking-wider text-ink">
               TIME: 3.00 P.M.
             </p>
@@ -249,17 +417,17 @@
           </div>
 
           <!-- Reception Line -->
-          <div class="pt-2">
+          <div class="reveal pt-2" style="--delay: 420ms;">
             <p class="font-serif italic font-semibold text-lg sm:text-xl text-ink leading-relaxed">
               Followed by Reception at Elinor Convention Center, Thrissur<br />
               at 6:00 PM.
             </p>
           </div>
 
-          <div class="divider-line w-2/3 mx-auto my-4"></div>
+          <div class="reveal divider-line w-2/3 mx-auto my-4" style="--delay: 460ms;"></div>
 
           <!-- Best Compliments & Contact Numbers -->
-          <div class="pt-1 space-y-2">
+          <div class="reveal pt-1 space-y-2" style="--delay: 500ms;">
             <p class="font-serif text-base sm:text-lg font-medium text-ink">
               Best Compliments from <span class="font-semibold">Aju &amp; Paulin</span>
             </p>
@@ -278,24 +446,24 @@
       </article>
 
       <!-- Live Countdown Bar -->
-      <section id="countdown" class="mt-8 invitation-card rounded-2xl p-6 sm:p-8 text-center">
+      <section id="countdown" class="reveal mt-8 invitation-card rounded-2xl p-6 sm:p-8 text-center">
         <p class="font-sans text-xs uppercase tracking-[0.25em] text-goldDark font-semibold mb-4">
           Counting Down to the Celebration
         </p>
         <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
-          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2">
+          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2 transition-transform duration-300 hover:-translate-y-0.5">
             <span id="days" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
             <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-muted">Days</span>
           </div>
-          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2">
+          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2 transition-transform duration-300 hover:-translate-y-0.5">
             <span id="hours" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
             <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-muted">Hours</span>
           </div>
-          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2">
+          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2 transition-transform duration-300 hover:-translate-y-0.5">
             <span id="minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
             <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-muted">Minutes</span>
           </div>
-          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2">
+          <div class="bg-parchment/90 border border-gold/25 rounded-xl py-3 px-2 transition-transform duration-300 hover:-translate-y-0.5">
             <span id="seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
             <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-muted">Seconds</span>
           </div>
@@ -305,7 +473,7 @@
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button
             onclick="downloadICS()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-ivory hover:bg-goldDark transition-colors text-xs sm:text-sm font-sans font-medium tracking-wide shadow-sm"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-ivory hover:bg-goldDark transition-all duration-300 text-xs sm:text-sm font-sans font-medium tracking-wide shadow-sm active:scale-95"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -316,7 +484,7 @@
             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony%3A+Anju+Binoj+%26+Nittin+Antony&dates=20270110T093000Z/20270110T153000Z&details=Wedding+Ceremony+at+3%3A00+PM+at+Mar+Yohannan+Mamdhana+Church%2C+East+Fort%2C+Thrissur.+Followed+by+Reception+at+6%3A00+PM+at+Elinor+Convention+Center%2C+Thrissur.&location=Mar+Yohannan+Mamdhana+Church%2C+East+Fort%2C+Thrissur"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/50 bg-parchment/90 text-ink hover:bg-gold hover:text-white transition-colors text-xs sm:text-sm font-sans font-medium tracking-wide"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/50 bg-parchment/90 text-ink hover:bg-gold hover:text-white transition-all duration-300 text-xs sm:text-sm font-sans font-medium tracking-wide active:scale-95"
           >
             Google Calendar
           </a>
@@ -326,7 +494,7 @@
       <!-- Event Schedule & Venue Cards -->
       <section id="events" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Wedding Ceremony Card -->
-        <div class="invitation-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="reveal invitation-card venue-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between" style="--delay: 80ms;">
           <div>
             <div class="inline-flex items-center gap-2 text-goldDark text-xs font-sans uppercase tracking-widest font-semibold mb-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -348,7 +516,7 @@
               href="https://www.google.com/maps/search/?api=1&query=Mar+Yohannan+Mamdhana+Church+East+Fort+Thrissur"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl bg-parchment/90 border border-gold/40 text-ink hover:bg-ink hover:text-ivory transition-colors text-xs font-sans uppercase tracking-wider font-medium"
+              class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl bg-parchment/90 border border-gold/40 text-ink hover:bg-ink hover:text-ivory transition-all duration-300 text-xs font-sans uppercase tracking-wider font-medium active:scale-95"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -360,7 +528,7 @@
         </div>
 
         <!-- Reception Card -->
-        <div class="invitation-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div class="reveal invitation-card venue-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between" style="--delay: 180ms;">
           <div>
             <div class="inline-flex items-center gap-2 text-goldDark text-xs font-sans uppercase tracking-widest font-semibold mb-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -382,7 +550,7 @@
               href="https://www.google.com/maps/search/?api=1&query=Elinor+Convention+Center+Thrissur"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl bg-parchment/90 border border-gold/40 text-ink hover:bg-ink hover:text-ivory transition-colors text-xs font-sans uppercase tracking-wider font-medium"
+              class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl bg-parchment/90 border border-gold/40 text-ink hover:bg-ink hover:text-ivory transition-all duration-300 text-xs font-sans uppercase tracking-wider font-medium active:scale-95"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -398,7 +566,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-gold/25 bg-ivory/85 backdrop-blur-md py-8 px-4 text-center">
+  <footer class="reveal border-t border-gold/25 bg-ivory/85 backdrop-blur-md py-8 px-4 text-center">
     <p class="font-script text-3xl text-ink">Anju Binoj &amp; Nittin Antony</p>
     <p class="font-serif text-sm text-muted mt-1">
       10 January 2027 • Thrissur
@@ -419,6 +587,25 @@
   </div>
 
   <script>
+    // IntersectionObserver for Staggered Editorial Scroll Reveals
+    const observerOptions = {
+      threshold: 0.12,
+      rootMargin: '0px 0px -30px 0px',
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .reveal-scale').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
     // Countdown Timer to Sunday, 10 January 2027, 3:00 PM IST (+05:30)
     const weddingDate = new Date('2027-01-10T15:00:00+05:30').getTime();
 
@@ -435,4 +622,80 @@
       }
 
       const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Download .ics Calendar Event
+    function downloadICS() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Anju & Nittin Wedding//EN',
+        'BEGIN:VEVENT',
+        'UID:anju-nittin-wedding-20270110@invitation',
+        'DTSTAMP:20260101T000000Z',
+        'DTSTART:20270110T093000Z',
+        'DTEND:20270110T153000Z',
+        'SUMMARY:Wedding Ceremony: Anju Binoj & Nittin Antony',
+        'DESCRIPTION:Wedding Ceremony at 3:00 P.M. at Mar Yohannan Mamdhana Church, East Fort, Thrissur. Followed by Reception at Elinor Convention Center, Thrissur at 6:00 PM. Contact: 9249442000, 9526833054.',
+        'LOCATION:Mar Yohannan Mamdhana Church, East Fort, Thrissur',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Anju_Nittin_Wedding.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite downloaded!');
+    }
+
+    // Share Invitation
+    function shareInvitation() {
+      const shareText =
+        'You are cordially invited to the Wedding Ceremony of Anju Binoj & Nittin Antony on Sunday, 10 January 2027 at 3:00 P.M. at Mar Yohannan Mamdhana Church, East Fort, Thrissur, followed by Reception at Elinor Convention Center at 6:00 PM.';
+
+      if (navigator.share) {
+        navigator
+          .share({
+            title: 'Anju Binoj & Nittin Antony — Wedding Invitation',
+            text: shareText,
+            url: window.location.href,
+          })
+          .catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${shareText} ${window.location.href}`).then(() => {
+          showToast('Invitation details copied to clipboard!');
+        });
+      }
+    }
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
