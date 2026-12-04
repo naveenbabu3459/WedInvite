@@ -36,10 +36,18 @@
   <style>
     :root {
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --scroll-progress: 0;
     }
 
     html {
       -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
     }
 
     body {
@@ -54,6 +62,117 @@
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
+    }
+
+    /* Custom Male-to-Female Angel Love-Arrow Scroll Track */
+    .angel-scroll-stage {
+      position: fixed;
+      top: 56px;
+      right: 6px;
+      bottom: 14px;
+      width: 44px;
+      z-index: 35;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .angel-scroll-stage {
+        top: 64px;
+        right: 14px;
+        bottom: 20px;
+        width: 54px;
+      }
+    }
+
+    .angel-rail {
+      position: absolute;
+      top: 44px;
+      bottom: 44px;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        rgba(166, 124, 82, 0.25),
+        rgba(190, 68, 98, 0.28),
+        rgba(166, 124, 82, 0.25)
+      );
+      border-radius: 999px;
+    }
+
+    .angel-rail-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(var(--scroll-progress) * 100%);
+      background: linear-gradient(to bottom, #D9778A, #BE3455);
+      border-radius: 999px;
+      transition: height 0.08s linear;
+    }
+
+    .male-angel-mover {
+      position: relative;
+      z-index: 2;
+      width: 42px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Travels down to meet the female angel's heart at 100% scroll */
+      transform: translate3d(0, calc(var(--scroll-progress) * (100vh - 178px)), 0);
+      transition: transform 0.08s linear;
+      will-change: transform;
+    }
+
+    @media (min-width: 640px) {
+      .male-angel-mover {
+        width: 50px;
+        height: 54px;
+        transform: translate3d(0, calc(var(--scroll-progress) * (100vh - 202px)), 0);
+      }
+    }
+
+    .love-arrow-shaft {
+      transform: translate3d(0, calc(var(--scroll-progress) * 14px), 0);
+      transition: transform 0.08s linear;
+    }
+
+    .female-angel-anchor {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s var(--ease-editorial);
+    }
+
+    @media (min-width: 640px) {
+      .female-angel-anchor {
+        width: 52px;
+        height: 58px;
+      }
+    }
+
+    .female-heart-glow {
+      transform-origin: center;
+      transition: transform 0.35s var(--ease-editorial), filter 0.35s var(--ease-editorial);
+    }
+
+    .angel-scroll-stage.is-reached .female-angel-anchor {
+      transform: scale(1.1);
+    }
+
+    .angel-scroll-stage.is-reached .female-heart-glow {
+      transform: scale(1.24);
+      filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.75));
     }
 
     /* GPU-Composited Ambient Backdrop */
@@ -306,13 +425,79 @@
   <!-- Ambient Soft Background -->
   <div class="ambient-backdrop" aria-hidden="true"></div>
 
+  <!-- Custom Scroll Indicator: Cute Male Angel Sending Love Arrow to Female Angel's Heart -->
+  <aside id="angel-scroll-stage" class="angel-scroll-stage" aria-hidden="true">
+    <div class="angel-rail">
+      <div class="angel-rail-fill"></div>
+    </div>
+
+    <!-- Cute Male Angel + Love Arrow (Moves down as user scrolls) -->
+    <div class="male-angel-mover">
+      <svg viewBox="0 0 56 64" class="w-full h-full overflow-visible drop-shadow-sm">
+        <!-- Halo -->
+        <ellipse cx="26" cy="5.5" rx="7.5" ry="2.2" fill="none" stroke="#D99B26" stroke-width="1.8" />
+        <!-- Soft Wings -->
+        <path d="M16 25 C8 19, 6 26, 15 30 C9 29, 10 35, 17 33" fill="#FFFDF9" stroke="#C7A97B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M36 25 C44 19, 46 26, 37 30 C43 29, 42 35, 35 33" fill="#FFFDF9" stroke="#C7A97B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Male Angel Body / Tunic -->
+        <path d="M20 25 H32 L34 38 H18 Z" fill="#FBF8F3" stroke="#7C5A38" stroke-width="1.3" stroke-linejoin="round" />
+        <!-- Cute Male Head & Hair -->
+        <circle cx="26" cy="16" r="7.5" fill="#FDE4CF" stroke="#7C5A38" stroke-width="1.3" />
+        <path d="M19 14.5 C20 9, 32 9, 33 14.5 C30 12.5, 22 12.5, 19 14.5 Z" fill="#6B4423" />
+        <!-- Happy Eyes & Rosy Cheeks -->
+        <circle cx="23.5" cy="16.5" r="1.1" fill="#1C1917" />
+        <circle cx="28.5" cy="16.5" r="1.1" fill="#1C1917" />
+        <circle cx="21.5" cy="18.5" r="1.3" fill="#F497A8" fill-opacity="0.7" />
+        <circle cx="30.5" cy="18.5" r="1.3" fill="#F497A8" fill-opacity="0.7" />
+        <path d="M24.5 19.5 Q26 21 27.5 19.5" fill="none" stroke="#7C5A38" stroke-width="1.1" stroke-linecap="round" />
+
+        <!-- Love Arrow Aimed Downward to Female Angel's Heart -->
+        <g class="love-arrow-shaft">
+          <line x1="26" y1="38" x2="26" y2="57" stroke="#BE3455" stroke-width="2" stroke-linecap="round" />
+          <!-- Feather tail -->
+          <path d="M23 39 L26 42 L29 39" fill="none" stroke="#BE3455" stroke-width="1.4" stroke-linecap="round" />
+          <!-- Heart Tip -->
+          <path d="M26 62 C26 62 21.5 58.8 21.5 55.8 C21.5 54.3 22.7 53.2 24.1 53.2 C25 53.2 25.7 53.7 26 54.4 C26.3 53.7 27 53.2 27.9 53.2 C29.3 53.2 30.5 54.3 30.5 55.8 C30.5 58.8 26 62 26 62 Z" fill="#E11D48" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Cute Female Angel at Bottom (Arrow reaches her heart at bottom of scroll) -->
+    <div class="female-angel-anchor">
+      <svg viewBox="0 0 56 66" class="w-full h-full overflow-visible drop-shadow-sm">
+        <!-- Halo -->
+        <ellipse cx="28" cy="5.5" rx="7.5" ry="2.2" fill="none" stroke="#D99B26" stroke-width="1.8" />
+        <!-- Soft Wings -->
+        <path d="M18 26 C9 20, 7 28, 17 32 C10 31, 11 37, 19 35" fill="#FFFDF9" stroke="#C7A97B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M38 26 C47 20, 49 28, 39 32 C46 31, 45 37, 37 35" fill="#FFFDF9" stroke="#C7A97B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Female Angel Dress -->
+        <path d="M22 26 H34 L38 44 H18 Z" fill="#FFF5F7" stroke="#9D5C63" stroke-width="1.3" stroke-linejoin="round" />
+        <!-- Cute Female Head & Pigtail/Curls -->
+        <circle cx="28" cy="16.5" r="7.5" fill="#FDE4CF" stroke="#9D5C63" stroke-width="1.3" />
+        <path d="M20.5 15.5 C20.5 9.5, 35.5 9.5, 35.5 15.5 C33.5 12.5, 22.5 12.5, 20.5 15.5 Z" fill="#5C3A21" />
+        <circle cx="19" cy="15" r="2.6" fill="#5C3A21" />
+        <circle cx="37" cy="15" r="2.6" fill="#5C3A21" />
+        <!-- Eyes, Blush & Smile -->
+        <circle cx="25.5" cy="17" r="1.1" fill="#1C1917" />
+        <circle cx="30.5" cy="17" r="1.1" fill="#1C1917" />
+        <circle cx="23.5" cy="19" r="1.3" fill="#FB7185" fill-opacity="0.7" />
+        <circle cx="32.5" cy="19" r="1.3" fill="#FB7185" fill-opacity="0.7" />
+        <path d="M26.3 20 Q28 21.6 29.7 20" fill="none" stroke="#9D5C63" stroke-width="1.1" stroke-linecap="round" />
+        <!-- Glowing Heart on Female Angel's Chest (Target for Love Arrow) -->
+        <g class="female-heart-glow">
+          <path d="M28 38.5 C28 38.5 23.2 35.2 23.2 31.8 C23.2 30.1 24.5 28.9 26.1 28.9 C27 28.9 27.7 29.4 28 30.1 C28.3 29.4 29 28.9 29.9 28.9 C31.5 28.9 32.8 30.1 32.8 31.8 C32.8 35.2 28 38.5 28 38.5 Z" fill="#E11D48" />
+        </g>
+      </svg>
+    </div>
+  </aside>
+
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-gold/20">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <a href="#top" class="font-script text-2xl sm:text-3xl text-ink tracking-wide hover:text-goldDark transition-colors shrink-0 whitespace-nowrap">
         Anju &amp; Nittin
       </a>
-      <nav class="flex items-center gap-3 sm:gap-5 text-[11px] sm:text-xs font-sans uppercase tracking-widest text-muted">
+      <nav class="flex items-center gap-3 sm:gap-5 text-[11px] sm:text-xs font-sans uppercase tracking-widest text-muted pr-9 sm:pr-10">
         <a href="#betrothal" class="hover:text-goldDark transition-colors whitespace-nowrap">Betrothal</a>
         <a href="#marriage" class="hover:text-goldDark transition-colors whitespace-nowrap">Marriage</a>
         <a href="#venues" class="hover:text-goldDark transition-colors hidden sm:inline whitespace-nowrap">Venues</a>
@@ -331,7 +516,7 @@
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="flex-1 py-8 sm:py-14 px-4">
+  <main id="top" class="flex-1 py-8 sm:py-14 px-4 pr-14 sm:pr-20">
     <div class="max-w-2xl mx-auto space-y-8">
 
       <!-- 1. FEATURED COUPLE PORTRAIT FIRST -->
@@ -759,7 +944,7 @@
   </button>
 
   <!-- Footer -->
-  <footer class="reveal border-t border-gold/25 bg-ivory/90 backdrop-blur-md py-8 px-4 text-center">
+  <footer class="reveal border-t border-gold/25 bg-ivory/90 backdrop-blur-md py-8 px-4 pr-14 sm:pr-20 text-center">
     <p class="font-script text-3xl text-ink">Anju Binoj &amp; Nittin Antony</p>
     <p class="font-serif text-sm text-muted mt-1 leading-relaxed">
       Betrothal: 2 January 2027, Kothamangalam • Wedding: 10 January 2027, Thrissur
@@ -774,12 +959,45 @@
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-ink text-ivory px-4 py-3 rounded-xl shadow-lg text-xs font-sans tracking-wide"
+    class="fixed bottom-5 right-14 sm:right-20 z-50 hidden items-center gap-2 bg-ink text-ivory px-4 py-3 rounded-xl shadow-lg text-xs font-sans tracking-wide"
   >
     <span id="toast-message">Copied to clipboard!</span>
   </div>
 
   <script>
+    // Male Angel Love-Arrow Scroll Progress Controller
+    const angelStage = document.getElementById('angel-scroll-stage');
+    let scrollTicking = false;
+
+    function updateAngelScroll() {
+      const scrollTop = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      const progress = Math.min(Math.max(scrollTop / docHeight, 0), 1);
+
+      document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+      if (angelStage) {
+        angelStage.classList.toggle('is-reached', progress >= 0.985);
+      }
+      scrollTicking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateAngelScroll);
+          scrollTicking = true;
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateAngelScroll, { passive: true });
+    window.addEventListener('load', updateAngelScroll);
+    updateAngelScroll();
+
     // Vinyl MP3 Player Logic
     const audio = document.getElementById('bg-music');
     const vinylBtn = document.getElementById('vinyl-btn');
